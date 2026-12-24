@@ -376,7 +376,7 @@ Z.after = after
 local WI = {['MAIN MENU'] = 0, ARCADE = 1, ['TAG 2V2'] = 2, VERSUS = 3, TOURNAMENT = 4, TRAINING = 5, WATCH = 6, SURVIVAL = 7, GUIDE = 8, SETTINGS = 9, MISSIONS = 22, ['CROWD BATTLE'] = 23, UPDATE = 24, WIKI = 17, ['YOU WIN'] = 18, ['YOU LOSE'] = 19, ['GAME OVER'] = 20, ['FLAWLESS VICTORY'] = 21, ['TEAM MODE'] = 10, ['CHOOSE STAGE'] = 11, ['THE DRAW'] = 12, ['SEMI-FINALS'] = 13, ['THE FINAL'] = 14, WINNER = 15, CHAMPION = 16}
 local KI = {menu = 1, cards = 2, team = 3, stage = 4, config = 0, guide = 0, wiki = 0, cup = 5, win = 6, select = 7}
 local LB = {menu = 'RETURNING', cards = 'SWITCHING', win = 'COUNTING UP'}
-local SONG = {intro = 'battle', select = 'select', stage = 'select', cup = 'select', vs = 'battle', fight = 'battle', pause = 'battle', win = 'win'}
+local SONG = {select = 'select', stage = 'select', cup = 'select', vs = 'battle', fight = 'battle', pause = 'battle', win = 'win'}
 local TITLE = {menu = 'MAIN MENU', missions = 'MISSIONS', crowd = 'CROWD BATTLE', update = 'UPDATE', config = 'SETTINGS', pause = 'PAUSE', team = 'TEAM MODE', stage = 'STAGE', select = 'FIGHTERS'}
 local GROUPS = {title = {'title'}, menu = {'menu'}, missions = {}, crowd = {}, update = {}, team = {'team'}, select = {'sel'}, stage = {'stage'}, vs = {'vs', 'sel'}, win = {'win', 'cup'}, cup = {'cup'}, config = {'cfg'}, guide = {'guide', 'cfg'}, pause = {'pause'}, wiki = {'wiki'}, wikix = {'wiki'}, about = {'wiki'}, credits = {'wiki', 'stage'}, chars = {'wiki'}, roster = {'wiki', 'stage'}}
 local function show(s)
@@ -992,7 +992,6 @@ hook.add('main.menu.loop', 'zenith', function() Z.main() end)
 require('data.zenith.zpanel')
 require('data.zenith.zfight')
 require('data.zenith.zwiki')
-require('data.zenith.zintro')
 require('data.zenith.zmission')
 require('data.zenith.zhow')
 require('data.zenith.zupdate')

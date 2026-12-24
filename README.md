@@ -59,7 +59,7 @@ Use it, change it, put it in your own game. The [licence](LICENSE) allows it; wh
 | `zpanel.lua`, `zhow.lua` | Pause, settings, and how to play |
 | `zwiki.lua` | Wiki, about, credits, characters, roster |
 | `zmission.lua` | Missions and crowd battle. A new mission is one line in the list |
-| `zupdate.lua`, `zintro.lua` | Update screen and opening intro |
+| `zupdate.lua` | Update screen |
 | `art.lua`, `*.sff` | Where every picture goes, and the pictures |
 | `howto.lua` | The measured moves of each fighter |
 | `soul.zss`, `evo.zss`, `close.zss`, `escape.zss` | Fight rules |

@@ -71,7 +71,7 @@ local function enter(s)
 	Z.dots = {t0 = Z.F - 24, s = function() Z.show(s) end}
 end
 function Z.main()
-	if not Z.begun then Z.begun = true; Z.show('intro') end
+	if not Z.begun then Z.begun = true; Z.show('title') end
 	while true do
 		Z.run()
 		run()

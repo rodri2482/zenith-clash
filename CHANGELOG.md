@@ -11,7 +11,6 @@ The same list is in the game under **UPDATE**.
 - HOW TO PLAY in the battle menu: every move of your fighter, its buttons, its cost and what it does.
 - MISSIONS: 12 small challenges with your own fighters.
 - CROWD BATTLE: one fighter against a whole army.
-- An opening intro before the title.
 - Dodge behind the rival with RB, and an energy burst with BLOCK and RB, while you are being hit.
 - UPDATE THE GAME: new versions come straight from the page of the game.
 - Credits with the pictures and channels of the fighter creators.
