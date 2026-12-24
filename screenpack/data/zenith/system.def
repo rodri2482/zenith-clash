@@ -1,0 +1,114 @@
+; ZENITH CLASH menus for Ikemen GO. Every screen is drawn by zenith.lua; this file only connects it.
+[Info]
+name = "Zenith Clash"
+author = "Zenith Clash"
+versiondate = 12,23,2026
+mugenversion = 1.1
+localcoord = 1280,720
+
+[Files]
+spr = fight.sff
+snd = zenith.snd
+logo.storyboard =
+intro.storyboard =
+select = data/select.def
+fight = fight.def
+font1 = zenith.def
+font1.height = 28
+module = data/zenith/zenith.lua
+
+[Music]
+title.bgm =
+select.bgm =
+vs.bgm =
+victory.bgm =
+
+[Title Info]
+footer.title.text = ""
+footer.info.text = ""
+footer.version.text = ""
+footer.overlay.alpha = 0, 256
+fadein.time = 0
+fadeout.time = 0
+loading.font = 1, 0, 0, 255, 255, 255
+loading.offset = 640, 660
+loading.scale = 1.0, 1.0
+loading.localcoord = 1280, 720
+loading.text = "LOADING"
+loading.wait.font = 1, 0, 0, 255, 255, 255
+loading.wait.offset = 640, 660
+loading.wait.localcoord = 1280, 720
+loading.wait.text = "LOADING FIGHTERS"
+
+[TitleBGdef]
+bgclearcolor = 11,10,16
+
+[Select Info]
+fadein.time = 0
+fadeout.time = 0
+
+[SelectBGdef]
+bgclearcolor = 11,10,16
+
+[VS Screen]
+time = 150
+fadein.time = 0
+fadeout.time = 0
+orderselect.enabled = 0
+
+[VersusBGdef]
+bgclearcolor = 11,10,16
+
+[Demo Mode]
+enabled = 0
+
+[Continue Screen]
+enabled = 0
+
+[Game Over Screen]
+enabled = 0
+
+[Victory Screen]
+enabled = 0
+
+[Win Screen]
+enabled = 0
+
+[Default Ending]
+enabled = 0
+
+[End Credits]
+enabled = 0
+
+[Survival Results Screen]
+enabled = 0
+
+[Time Attack Results Screen]
+enabled = 0
+
+[Attract Mode]
+enabled = 0
+
+[Challenger Info]
+enabled = 0
+
+[Dialogue Info]
+enabled = 0
+
+[Hiscore Info]
+enabled = 0
+
+[Option Info]
+fadein.time = 0
+fadeout.time = 0
+overlay.alpha = 0, 256
+
+[Pause Menu]
+fadein.time = 0
+fadeout.time = 0
+overlay.alpha = 0, 256
+
+[Training Pause Menu]
+fadein.time = 0
+fadeout.time = 0
+overlay.alpha = 0, 256

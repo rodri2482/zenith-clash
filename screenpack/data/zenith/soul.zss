@@ -1,0 +1,54 @@
+# SOUL BREAK, the part behind the fighters. zfight.lua sets the map on the fighter who was hit:
+# 1 = SOUL BREAK (the fight freezes, as in the original), 2 = SOUL DESTROY (a super did it: no freeze, so the super stays in time).
+# Label, bars, number and sound are in zfight.lua.
+
+[StateDef -4]
+
+if !isHelper && map(_zenith_soul) > 0 {
+	bgPalFx{
+		time: 120;
+		add: 255, 255, 255;
+		mul: 256, 256, 256;
+	}
+	explod{
+		anim: ZX 1;
+		id: 77000;
+		postype: left;
+		pos: 0, 0;
+		scale: 84, 84;
+		sprpriority: -101;
+		ownpal: 1;
+		removetime: 120;
+		pausemovetime: -1;
+		supermovetime: -1;
+		ignorehitpause: 1;
+	}
+	explod{
+		anim: ZX 10;
+		id: 77010;
+		postype: left;
+		pos: 0, 0;
+		sprpriority: -100;
+		ownpal: 1;
+		removetime: 120;
+		pausemovetime: -1;
+		supermovetime: -1;
+		ignorehitpause: 1;
+	}
+	explod{
+		anim: ZX 10 + map(_zenith_soul);
+		id: 77020;
+		postype: left;
+		pos: 0, 0;
+		sprpriority: -99;
+		ownpal: 1;
+		removetime: 120;
+		pausemovetime: -1;
+		supermovetime: -1;
+		ignorehitpause: 1;
+	}
+	if map(_zenith_soul) = 1 {
+		pause{time: 87; movetime: 0}
+	}
+	map(_zenith_soul) := 0;
+}

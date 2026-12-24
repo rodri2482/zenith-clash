@@ -1,0 +1,11 @@
+ZENITH CLASH SCREENPACK for Ikemen GO v1.0                       (still in development)
+
+1. Copy the folder data/zenith into the data folder of your Ikemen GO.
+2. Open save/config.ini and set, keeping the other names that are already in the lines:
+     Motif  = data/zenith/system.def
+     States = data/zenith/soul.zss, data/zenith/evo.zss, data/zenith/close.zss, data/zenith/escape.zss, data/functions.zss, ...
+     Fx     = data/gofx/gofx.def, data/zenith/zfx.def
+3. Add your fighters to data/select.def and start the game.
+
+You may use, change and share it. See LICENSE and NOTICE.md.
+Page, news and help: https://github.com/rodri2482/zenith-clash

@@ -1,0 +1,25 @@
+Zenith Clash screenpack licence (MIT)
+
+Copyright (c) 2026 Zenith Clash
+
+This licence covers the parts of this repository made for Zenith Clash: the Lua
+screens, the fight rules (.zss), the update list, the web prototype and the menu
+graphics drawn for it. It does not cover the work of other people that is
+included or shown here. That work is listed in NOTICE.md with its own terms.
+
+Permission is hereby granted, free of charge, to any person obtaining a copy of
+this work and associated files, to use, copy, modify, merge, publish, distribute
+and sublicense it, and to permit persons to whom it is furnished to do so,
+subject to the following condition:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the work.
+
+A visible "Screenpack: Zenith Clash" in your credits is welcome but not required.
+
+THE WORK IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED,
+INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A
+PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR
+COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER
+IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN
+CONNECTION WITH THE WORK OR THE USE OR OTHER DEALINGS IN THE WORK.

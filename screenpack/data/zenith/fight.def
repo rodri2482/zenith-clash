@@ -1,0 +1,208 @@
+; ZENITH CLASH fight screen. The bars, clock, names and combo counter are drawn by zfight.lua;
+; this file holds the round calls and the timing the engine needs.
+[Info]
+name = "Zenith Clash"
+author = "Zenith Clash"
+localcoord = 1280,720
+
+[Files]
+sff = fight.sff
+snd = zenith.snd
+font1 = zenith.def
+fightfx.sff = fightfx.sff
+fightfx.air = fightfx.air
+common.snd = common.snd
+
+[FightFx]
+scale = 1
+
+[Lifebar]
+
+[Powerbar]
+
+; empty on purpose: the engine needs these sections to exist
+[Simul Lifebar]
+
+[Turns Lifebar]
+
+[Tag Lifebar]
+
+[Face]
+
+[Simul Face]
+
+[Turns Face]
+
+[Tag Face]
+
+[Name]
+
+[Simul Name]
+
+[Turns Name]
+
+[Tag Name]
+
+[Combo]
+
+[WinIcon]
+
+[Time]
+pos = 640,107
+framespercount = 60
+
+[Round]
+match.wins = 2
+match.maxdrawgames = 1
+start.waittime = 30
+pos = 0,0
+round.time = 0
+round.sndtime = 0
+round1.offset = 640,330
+round1.scale = 0.6667,0.6667
+round1.anim = 100
+round1.snd = 0,24
+round2.offset = 640,330
+round2.scale = 0.6667,0.6667
+round2.anim = 101
+round2.snd = 0,25
+round3.offset = 640,330
+round3.scale = 0.6667,0.6667
+round3.anim = 102
+round3.snd = 0,26
+round.default.offset = 640,330
+round.default.scale = 0.6667,0.6667
+round.default.snd = 0,9
+round.final.offset = 640,330
+round.final.scale = 0.6667,0.6667
+round.final.anim = 103
+round.final.snd = 0,27
+callfight.time = 80
+fight.time = 0
+fight.sndtime = 0
+fight.offset = 640,330
+fight.scale = 0.6667,0.6667
+fight.anim = 104
+fight.snd = 0,28
+ctrl.time = 100
+KO.time = 98
+KO.sndtime = 98
+KO.offset = 640,330
+KO.scale = 0.6667,0.6667
+KO.anim = 105
+KO.snd = 0,44
+DKO.time = 2
+DKO.sndtime = 2
+DKO.offset = 640,330
+DKO.scale = 0.6667,0.6667
+DKO.anim = 107
+DKO.snd = 0,45
+TO.time = 2
+TO.sndtime = 2
+TO.offset = 640,330
+TO.scale = 0.6667,0.6667
+TO.anim = 106
+TO.snd = 0,29
+slow.time = 0
+over.waittime = 45
+over.hittime = 10
+over.wintime = 100
+over.time = 250
+win.time = 100
+draw.offset = 640,330
+draw.scale = 0.6667,0.6667
+draw.anim = 108
+draw.snd = 0,30
+draw.displaytime = 540
+fadein.time = 0
+fadeout.time = 15
+
+[Begin Action 100]
+10,0, 0,0, 11, , AS0D256, 3,3
+Interpolate Blend
+Interpolate Scale
+10,0, 0,0, 28, , AS256D0, 1,1
+10,0, 0,0, 12, , AS256D0, 1,1
+Interpolate Blend
+Interpolate Scale
+10,0, 0,0, 1, , AS0D256, 1.15,0.2
+
+[Begin Action 101]
+10,1, 0,0, 11, , AS0D256, 3,3
+Interpolate Blend
+Interpolate Scale
+10,1, 0,0, 28, , AS256D0, 1,1
+10,1, 0,0, 12, , AS256D0, 1,1
+Interpolate Blend
+Interpolate Scale
+10,1, 0,0, 1, , AS0D256, 1.15,0.2
+
+[Begin Action 102]
+10,2, 0,0, 11, , AS0D256, 3,3
+Interpolate Blend
+Interpolate Scale
+10,2, 0,0, 28, , AS256D0, 1,1
+10,2, 0,0, 12, , AS256D0, 1,1
+Interpolate Blend
+Interpolate Scale
+10,2, 0,0, 1, , AS0D256, 1.15,0.2
+
+[Begin Action 103]
+10,3, 0,0, 11, , AS0D256, 3,3
+Interpolate Blend
+Interpolate Scale
+10,3, 0,0, 28, , AS256D0, 1,1
+10,3, 0,0, 12, , AS256D0, 1,1
+Interpolate Blend
+Interpolate Scale
+10,3, 0,0, 1, , AS0D256, 1.15,0.2
+
+[Begin Action 104]
+10,4, 0,0, 11, , AS0D256, 3,3
+Interpolate Blend
+Interpolate Scale
+10,4, 0,0, 28, , AS256D0, 1,1
+10,4, 0,0, 12, , AS256D0, 1,1
+Interpolate Blend
+Interpolate Scale
+10,4, 0,0, 1, , AS0D256, 1.15,0.2
+
+[Begin Action 105]
+10,5, 0,0, 11, , AS0D256, 3,3
+Interpolate Blend
+Interpolate Scale
+10,5, 0,0, 70, , AS256D0, 1,1
+10,5, 0,0, 12, , AS256D0, 1,1
+Interpolate Blend
+Interpolate Scale
+10,5, 0,0, 1, , AS0D256, 1.15,0.2
+
+[Begin Action 106]
+10,6, 0,0, 11, , AS0D256, 3,3
+Interpolate Blend
+Interpolate Scale
+10,6, 0,0, 70, , AS256D0, 1,1
+10,6, 0,0, 12, , AS256D0, 1,1
+Interpolate Blend
+Interpolate Scale
+10,6, 0,0, 1, , AS0D256, 1.15,0.2
+
+[Begin Action 107]
+10,7, 0,0, 11, , AS0D256, 3,3
+Interpolate Blend
+Interpolate Scale
+10,7, 0,0, 70, , AS256D0, 1,1
+10,7, 0,0, 12, , AS256D0, 1,1
+Interpolate Blend
+Interpolate Scale
+10,7, 0,0, 1, , AS0D256, 1.15,0.2
+
+[Begin Action 108]
+10,8, 0,0, 11, , AS0D256, 3,3
+Interpolate Blend
+Interpolate Scale
+10,8, 0,0, 70, , AS256D0, 1,1
+10,8, 0,0, 12, , AS256D0, 1,1
+Interpolate Blend
+Interpolate Scale
+10,8, 0,0, 1, , AS0D256, 1.15,0.2

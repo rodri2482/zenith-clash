@@ -1,0 +1,9 @@
+; SOUL BREAK effects, drawn behind the fighters
+[Info]
+prefix = ZX
+fx.scale = 1
+localcoord = 1280, 720
+
+[Files]
+sff = zfx.sff
+air = zfx.air

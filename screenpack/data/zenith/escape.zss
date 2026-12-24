@@ -1,0 +1,73 @@
+# TWO WAYS OUT OF A COMBO, as in Shonen Clash. Only while being hit, never out of a cinematic.
+# RB = dodge: a puff of smoke, and the fighter stands behind the attacker. Costs 1 bar (1000).
+# BLOCK + RB = energy burst: a short dark freeze, then a wave that throws everyone near away. Costs 2 bars (2000).
+# map(_zenith_esc) tells zfight.lua what happened: the last digit is 1 for a dodge, 2 for a burst, the rest only counts up.
+
+[StateDef -4]
+
+ignoreHitPause if !isHelper {
+	if map(_zenith_burst) > 0 {
+		mapSet{map: "_zenith_burst"; value: map(_zenith_burst) + 1}
+		if map(_zenith_burst) = 18 {
+			mapSet{map: "_zenith_burst"; value: 0}
+			envShake{time: 20; ampl: 9; freq: 120}
+			explod{anim: ZX 42; id: 77310; postype: p1; pos: 0, const240p(-34); sprpriority: 101; ownpal: 1; ontop: 1; removetime: -2; bindtime: 1; ignorehitpause: 1}
+			if map(_zenith_cool) < 2 {
+				explod{anim: ZX 31; id: 77311; postype: p1; pos: 0, const240p(-34); sprpriority: 100; ownpal: 1; ontop: 1; removetime: -2; bindtime: 1; ignorehitpause: 1}
+			}
+			projectile{
+				projid: 77300; projanim: ZX 40; projremove: 0; projremovetime: 12; projhits: 1; projpriority: 7; projsprpriority: -5;
+				postype: p1; offset: 0, 0; velocity: 0, 0; projclsnscale: const240p(1), const240p(1);
+				attr: S, SP; hitflag: MAFD; animtype: Up; ground.type: Low; damage: 30, 0; kill: 0; getpower: 0, 0; givepower: 0, 0;
+				pausetime: 0, 6; sparkno: -1; guard.sparkno: -1; ground.hittime: 24; ground.slidetime: 14; air.hittime: 24;
+				ground.velocity: const240p(-7), const240p(-5); air.velocity: const240p(-7), const240p(-5); yaccel: const240p(0.4);
+				fall: 1; fall.recover: 1; fall.recovertime: 30; 
+			}
+		}
+	}
+	if map(_zenith_escw) > 0 { mapSet{map: "_zenith_escw"; value: map(_zenith_escw) - 1} }
+	# control comes back a moment later, so the same press of RB does not also start the fighter's own RB move
+	if map(_zenith_escw) = ifElse(map(_zenith_esc) % 10 = 1, 32, 24) && stateNo = 0 && moveType != H { ctrlSet{value: 1} }
+	if map(_zenith_escb) > 0 { mapSet{map: "_zenith_escb"; value: map(_zenith_escb) - 1} }
+	if moveType = H && map(_zenith_escw) <= 0 && alive && roundState = 2 && !inCustomState && !standby && !(stateNo = [120, 155]) && !(stateNo = [5070, 5160]) {
+		if inputTime(s) = 1 { mapSet{map: "_zenith_escb"; value: 12} }
+		let e = 0;
+		if hitPauseTime = 0 {
+			if map(_zenith_escb) > 0 {
+				if power >= 2000 && inputTime(w) > 0 && inputTime(d) > 0 { let e = 2; }
+				else if power >= 1000 { let e = 1; }
+			} else if aiLevel > 0 && receivedHits >= 4 && random < aiLevel {
+				if power >= 3000 && random < 400 { let e = 2; }
+				else if power >= 1000 { let e = 1; }
+			}
+		}
+		if $e > 0 {
+			mapSet{map: "_zenith_escb"; value: 0}
+			mapSet{map: "_zenith_escw"; value: 45}
+			mapSet{map: "_zenith_esc"; value: ((map(_zenith_esc) / 10) % 1000 + 1) * 10 + $e}
+			powerAdd{value: $e * -1000}
+			hitFallSet{value: 0}
+			velSet{x: 0; y: 0}
+			notHitBy{value: SCA, AA, AT, AP; time: 34}
+			if $e = 1 {
+				explod{anim: ZX 41; id: 77301; postype: p1; pos: 0, const240p(-30); sprpriority: 90; ownpal: 1; ontop: 1; removetime: -2; bindtime: 1; ignorehitpause: 1}
+				let x = enemyNear, pos x;
+				let f = enemyNear, facing;
+				# no room behind an attacker who stands in the corner: step away in front instead
+				if enemyNear, backEdgeDist < const240p(42) { let x = $x + $f * const240p(95); }
+				else { let x = $x - $f * const240p(52); }
+				posSet{x: $x; y: 0}
+				if (enemyNear, pos x - $x) * facing < 0 { turn{} }
+				palFX{time: 12; add: 150, 150, 190; mul: 256, 256, 256}
+				explod{anim: ZX 41; id: 77302; postype: p1; pos: 0, const240p(-20); scale: 0.7, 0.7; sprpriority: 90; ownpal: 1; ontop: 1; removetime: -2; bindtime: 1; ignorehitpause: 1}
+			} else {
+				posSet{y: 0}
+				pause{time: 16; movetime: 0}
+				bgPalFx{time: 18; add: 0, 0, 0; mul: 84, 84, 110}
+				palFX{time: 18; add: 110, 110, 40; mul: 256, 256, 256; sinadd: 60, 60, 60, 9}
+				mapSet{map: "_zenith_burst"; value: 1}
+			}
+			changeState{value: 0; ctrl: 0}
+		}
+	}
+}

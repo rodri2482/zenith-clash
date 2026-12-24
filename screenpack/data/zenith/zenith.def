@@ -1,0 +1,11 @@
+; Zenith Clash menu lettering (Open Sans by Steve Matteson, see FONT-LICENSE.txt)
+[FNT v2]
+fntversion = 2,00
+name = "zenith"
+[Def]
+Type = truetype
+Size = 28,28
+Spacing = 0,0
+Offset = 0,0
+File = OpenSans-ExtraBoldItalic.ttf
+Blend = 1

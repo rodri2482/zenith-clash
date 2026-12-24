@@ -1,0 +1,83 @@
+# BEAT UP! (the K.O. screen) and the close-up on a fighter who starts a big super. zfight.lua sets the maps to 1; they count the frames from there.
+# Both as in Shonen Clash: the K.O. looks at the fighter who lost (1.8 times), a super at the one who does it (2 times). Normal play is 1 to 1.35.
+# A super with a camera of its own keeps it: as soon as another zoom is running ours stops.
+
+# CINEMATICS, same source: opening zoom on each fighter in the first round (map _zenith_open), and on a big super, EVO and the last hit
+# (map _zenith_fx) a grey flash of 9 frames, a white flash, three rings and a shake. map _zenith_cool (auto cooling, 0 to 3) leaves parts out.
+
+[StateDef -4]
+
+if !isHelper {
+	if map(_zenith_cool) >= 2 { assertSpecial{flag: noFG} }
+	if map(_zenith_fx) > 0 {
+		allPalFx{time: 9; add: -20, -20, -20; mul: 307, 307, 307; color: 0}
+		if map(_zenith_cool) < 2 {
+			envShake{time: 24; ampl: 8; freq: 120}
+			explod{
+				anim: ZX 30; id: 77201; postype: p1; pos: 0, const240p(-34); sprpriority: 101; ownpal: 1; ontop: 1; removetime: -2; bindtime: 1;
+				pausemovetime: -1; supermovetime: -1; ignorehitpause: 1;
+			}
+		}
+		if map(_zenith_cool) < 1 {
+			explod{
+				anim: ZX 32; id: 77202; postype: p1; pos: 0, const240p(-34); sprpriority: 99; ownpal: 1; ontop: 1; removetime: -2; bindtime: 1;
+				pausemovetime: -1; supermovetime: -1; ignorehitpause: 1;
+			}
+			explod{
+				anim: ZX 31; id: 77203; postype: p1; pos: 0, const240p(-34); sprpriority: 100; ownpal: 1; ontop: 1; removetime: -2; bindtime: 1;
+				pausemovetime: -1; supermovetime: -1; ignorehitpause: 1;
+			}
+		}
+		if map(_zenith_fx) < 3 { # the K.O. screen has a white flash of its own
+			explod{
+				anim: ZX 33; id: 77204; postype: left; pos: 0, 0; scale: 84, 84; sprpriority: 98; ownpal: 1; ontop: 1; removetime: -2;
+				pausemovetime: -1; supermovetime: -1; ignorehitpause: 1;
+			}
+		}
+		mapSet{map: "_zenith_fx"; value: 0}
+	}
+	if map(_zenith_ko) > 0 {
+		if map(_zenith_ko) = 1 {
+			mapSet{map: "_zenith_close"; value: 0}
+			pause{time: 95; movetime: 0}
+			envShake{time: 24; ampl: 14; freq: 120}
+			explod{
+				anim: ZX 20; id: 77100; postype: left; pos: 0, 0; sprpriority: -101; ownpal: 1; removetime: 95;
+				pausemovetime: -1; supermovetime: -1; ignorehitpause: 1;
+			}
+			explod{
+				anim: ZX 22; id: 77101; postype: left; pos: 0, 0; sprpriority: -100; ownpal: 1; removetime: 95;
+				pausemovetime: -1; supermovetime: -1; ignorehitpause: 1;
+			}
+			explod{
+				anim: ZX 21; id: 77102; postype: left; pos: 0, 0; sprpriority: -99; ownpal: 1; removetime: 95;
+				pausemovetime: -1; supermovetime: -1; ignorehitpause: 1;
+			}
+			explod{
+				anim: ZX 23; id: 77103; postype: left; pos: 0, 0; scale: 84, 84; sprpriority: 100; ownpal: 1; ontop: 1; removetime: 14;
+				pausemovetime: -1; supermovetime: -1; ignorehitpause: 1;
+			}
+		}
+		assertSpecial{flag: noFG}
+		zoom{pos: pos x * cameraZoom, min(0, pos y) * cameraZoom * 0.6; scale: 1.8 / cameraZoom; lag: 0.7; endlag: 0.85; time: 2; cameraBound: 0}
+		mapSet{map: "_zenith_ko"; value: ifElse(map(_zenith_ko) >= 95, 0, map(_zenith_ko) + 1)}
+	} else if map(_zenith_close) > 0 {
+		let mine = abs(zoomVar(lag) - 0.863) < 0.0005; # our own zoom is known by its lag: zoomVar(scale) is the moving value, not the target
+		if map(_zenith_close) > 50 || moveType = H || roundState != 2 || (!$mine && (map(_zenith_close) > 1 || zoomVar(time) > 0)) || (map(_zenith_close) > 26 && enemyNear, moveType = H) {
+			mapSet{map: "_zenith_close"; value: 0}
+		} else {
+			let s = max(1, 2.0 / cameraZoom);
+			zoom{pos: pos x * cameraZoom, min(0, pos y) * cameraZoom * 0.6; scale: $s; lag: 0.863; endlag: 0.9; time: 2; cameraBound: 0}
+			mapSet{map: "_zenith_close"; value: map(_zenith_close) + 1}
+		}
+	} else if map(_zenith_open) > 0 {
+		# an intro with a camera of its own keeps it
+		if roundState != 1 || (map(_zenith_open) > 1 && abs(zoomVar(lag) - 0.883) >= 0.0005) {
+			mapSet{map: "_zenith_open"; value: 0}
+		} else {
+			let s = max(1, 1.9 / cameraZoom);
+			zoom{pos: pos x * cameraZoom, 0; scale: $s; lag: 0.883; endlag: 0.9; time: 2; cameraBound: 0}
+			mapSet{map: "_zenith_open"; value: map(_zenith_open) + 1}
+		}
+	}
+}
