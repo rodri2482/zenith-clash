@@ -10,8 +10,8 @@ states data/zenith/escape.zss
 + Dodge behind the rival with RB, and an energy burst with BLOCK and RB, while you are being hit.
 + UPDATE THE GAME: new versions come straight from the page of the game.
 + Credits with the pictures and channels of the fighter creators.
-* The game draws less at once and should stay cooler.
 * Menus show only movement, A and B. TAG shows only in tag fights.
+- TAG 2V2 and the other tag modes started a fight with all four at once. They are real tag now.
 - The black film bars no longer cover the text of super moves.
 - Jinwoo could make his rival impossible to beat. Fixed.
 ## 1.0 | December 2026 | FIRST VERSION

@@ -18,11 +18,11 @@ The same list is in the game under **UPDATE**.
 
 **Better**
 
-- The game draws less at once and should stay cooler.
 - Menus show only movement, A and B. TAG shows only in tag fights.
 
 **Fixed**
 
+- TAG 2V2 and the other tag modes started a fight with all four at once. They are real tag now.
 - The black film bars no longer cover the text of super moves.
 - Jinwoo could make his rival impossible to beat. Fixed.
 

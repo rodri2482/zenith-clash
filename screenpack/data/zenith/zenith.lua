@@ -692,7 +692,7 @@ KEYS.cards = function(k)
 	elseif k.back then sfx('back'); Z.home()
 	elseif k.a then
 		local x = MC()
-		Z.picks, Z.need, Z.team = {}, 0, x[3] == 2 and 1 or 0
+		Z.picks, Z.need, Z.team = {}, 0, x[3] == 2 and 3 or 0 -- the engine's numbers: 0 single, 1 simul, 2 turns, 3 tag
 		if x[3] == 'T' then sfx('ok'); Z.ti = 1; go('team', 'TEAM MODE', 2)
 		elseif x[3] == 'R' then sfx('ok'); Z.n = 1; local a = any(); Z.picks = {a, other(a)}; Z.sg = rnd(0, #ST - 2); Z.fight()
 		elseif x[3] == 'C' then sfx('ok'); Z.cup = nil; Z.n = 1; Z.need = 1; Z.ci = x[2]; dots('select')
@@ -720,7 +720,7 @@ KEYS.team = function(k)
 	elseif k.back then sfx('back'); go('cards', MO()[1], Z.mi % LN + 1)
 	elseif k.ok then
 		Z.busy = true; sfx('ready'); say('ready'); Z.stamp = Z.F
-		after(45, function() Z.busy = false; Z.n = TM[Z.ti + 1][2]; Z.team = Z.ti; Z.ci = MC()[2]; dots('select') end)
+		after(45, function() Z.busy = false; Z.n = TM[Z.ti + 1][2]; Z.team = TM[Z.ti + 1][3]; Z.ci = MC()[2]; dots('select') end)
 	end
 end
 
@@ -901,7 +901,7 @@ end
 ----------------------------------------------------------------- versus: also hides the loading
 function Z.fight()
 	if Z.xc and Z.xc.crowd and #Z.picks == 1 then Z.picks[2] = 1000 end
-	Z.launch = {xc = Z.xc, mode = MC()[4], n = Z.n, team = Z.n > 1 and (Z.team > 0 and Z.team or 1) or 0, picks = {unpack(Z.picks)}, stage = Z.sg < #ST and Z.sg + 1 or nil, cup = Z.need == -1, title = Z.need == -1 and ({'QUARTER-FINAL', 'SEMI-FINAL', 'THE FINAL'})[Z.cup.r + 1] or MC()[1]}
+	Z.launch = {xc = Z.xc, mode = MC()[4], n = Z.n, team = Z.n > 1 and (Z.team > 0 and Z.team or 3) or 0, picks = {unpack(Z.picks)}, stage = Z.sg < #ST and Z.sg + 1 or nil, cup = Z.need == -1, title = Z.need == -1 and ({'QUARTER-FINAL', 'SEMI-FINAL', 'THE FINAL'})[Z.cup.r + 1] or MC()[1]}
 	dots(function() Z.out = 'fight'; Z.cur = 'black'; Z.t0 = Z.F end)
 end
 DR.black = function() B(0, 0, 1280, 720, INK) end
