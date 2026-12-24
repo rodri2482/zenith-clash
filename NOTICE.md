@@ -5,14 +5,14 @@ The [licence](LICENSE) of this page covers what was made for Zenith Clash. The p
 | Part | From | Terms |
 |---|---|---|
 | Engine | [Ikemen GO](https://github.com/ikemen-engine/Ikemen-GO) and its contributors | MIT, [text](LICENSES/IKEMEN-GO-LICENSE.txt) |
-| Basic hit effects and sounds (`fightfx.*`, `common.snd`, `fight.sff`) | Ikemen GO artists, Elecbyte | CC BY 3.0 and **CC BY-NC 3.0 (no commercial use)**, [text](LICENSES/EFFECTS-LICENSE.txt) |
+| Basic hit effects and sounds (`fightfx.*`, `common.snd`) | The files that come with Ikemen GO, by its artists and Elecbyte | CC BY 3.0 and **CC BY-NC 3.0 (no commercial use)**, [text](LICENSES/EFFECTS-LICENSE.txt) |
 | Announcer voice | [Kenney](https://kenney.nl), Voiceover Pack: Fighter | CC0, [text](LICENSES/VOICE-LICENSE.txt) |
 | Lettering | Open Sans by Steve Matteson | Apache 2.0, [text](LICENSES/FONT-LICENSE.txt) |
 | Pixel faces and poses of the fighters (`fighters.sff`, `menu.sff`, `d*.sff` and others) | Taken from the fighters listed below | They belong to their makers. Ask them before you use the sprites for anything else |
 | Stage previews (`stage.sff`) | Stage makers: Beterhans, David11, Eiton, Excahm, Hei Darker, Mugen Gamer, Nightmare Kurumi Tokisaki, Orochi Herman, SLAY3R, Vogel, om Hy, suigin | They belong to their makers |
 | Channel pictures in the credits (`wiki.sff`) | The public channels of the creators | They belong to the creators and are shown only to credit them |
 
-Ideas and inspiration: ShonenBreak by XxayPixX (menu style) and [Shonen Clash](https://github.com/RizkyRaya/Shonen-Clash) by RizkyRaya (SOUL BREAK, BEAT UP, camera work). Their files are not part of this download.
+Ideas and inspiration: ShonenBreak by XxayPixX (menu style) and [Shonen Clash](https://github.com/RizkyRaya/Shonen-Clash) by RizkyRaya (SOUL BREAK, BEAT UP, camera work). Their files, sounds and drawings are not part of this download.
 
 Because the basic effects may not be used commercially, do not sell anything that contains the complete screenpack. Replace those files first.
 

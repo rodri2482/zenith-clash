@@ -14,7 +14,7 @@ fightfx.air = fightfx.air
 common.snd = common.snd
 
 [FightFx]
-scale = 1
+scale = 4
 
 [Lifebar]
 
